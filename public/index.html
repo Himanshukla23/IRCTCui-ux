@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRCTC - Train Ticket Booking</title>
+  <link rel="stylesheet" href="style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <meta name="description" content="Book train tickets with IRCTC. A modern redesign inspired by Material Design 3.">
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-content">
+      <div class="utility-left">
+        <span id="datetime-display" class="datetime">08-Mar-2026 [18:12:37]</span>
+        <div class="font-controls">
+          <button class="font-control-btn" id="font-decrease">A-</button>
+          <button class="font-control-btn" id="font-default">A</button>
+          <button class="font-control-btn" id="font-increase">A+</button>
+        </div>
+      </div>
+      <div class="utility-right">
+        <button class="lang-toggle">English / हिंदी</button>
+        <button class="utility-login-btn">LOGIN / REGISTER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="main-nav-bar" aria-label="Main Navigation">
+    <div class="container nav-content">
+      <div class="brand-logos">
+        <div class="mobile-menu-toggle"><span class="material-symbols-outlined">menu</span></div>
+        <img src="https://upload.wikimedia.org/wikipedia/en/4/45/IRCTC_Logo.svg" alt="IRCTC Logo" class="brand-logo">
+      </div>
+      <nav class="nav-menu-primary">
+
+        <!-- Trains Mega Menu -->
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-link-primary active" aria-haspopup="true" aria-expanded="false">
+            TRAINS <span class="material-symbols-outlined dropdown-icon">arrow_drop_down</span>
+          </a>
+          <div class="mega-menu">
+            <div class="mega-menu-grid">
+              <div class="mega-column">
+                <h4 class="mega-title">Ticket Booking</h4>
+                <a href="#" class="mega-link">Book Ticket</a>
+                <a href="#" class="mega-link">Foreign Tourist Booking</a>
+                <a href="#" class="mega-link">Connecting Journey Booking</a>
+                <a href="#" class="mega-link">Cancel E-Ticket</a>
+              </div>
+              <div class="mega-column">
+                <h4 class="mega-title">Train Information</h4>
+                <a href="#" class="mega-link">PNR Enquiry</a>
+                <a href="#" class="mega-link">Train Schedule</a>
+                <a href="#" class="mega-link">Track Your Train</a>
+              </div>
+              <div class="mega-column">
+                <h4 class="mega-title">Special Services</h4>
+                <a href="#" class="mega-link">FTR Coach/Train Booking</a>
+                <a href="#" class="mega-link">Dogs/Cats Booking</a>
+              </div>
+              <div class="mega-column">
+                <h4 class="mega-title">Account Services</h4>
+                <a href="#" class="mega-link">Link Aadhaar</a>
+                <a href="#" class="mega-link">Counter Ticket Cancellation</a>
+                <a href="#" class="mega-link">Boarding Point Change</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meals Dropdown -->
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-link-primary" aria-haspopup="true" aria-expanded="false">
+            MEALS <span class="material-symbols-outlined dropdown-icon">arrow_drop_down</span>
+          </a>
+          <div class="simple-dropdown">
+            <a href="#" class="dropdown-link">Book Food – E-Pantry</a>
+            <a href="#" class="dropdown-link">Order Food – E-Catering</a>
+            <a href="#" class="dropdown-link">Cooked Food Menu</a>
+          </div>
+        </div>
+
+        <a href="#" class="nav-link-primary">LOYALTY</a>
+
+        <!-- E-Wallet Compact Dropdown -->
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-link-primary" aria-haspopup="true" aria-expanded="false">
+            E-WALLET <span class="material-symbols-outlined dropdown-icon">arrow_drop_down</span>
+          </a>
+          <div class="compact-dropdown">
+            <a href="#" class="compact-link">
+              <span class="material-symbols-outlined compact-icon">account_balance_wallet</span>
+              <div class="compact-content">
+                <span class="compact-title">About IRCTC eWallet</span>
+                <span class="compact-desc">Learn how IRCTC eWallet works and its benefits for faster ticket
+                  booking.</span>
+              </div>
+            </a>
+            <a href="#" class="compact-link">
+              <span class="material-symbols-outlined compact-icon">menu_book</span>
+              <div class="compact-content">
+                <span class="compact-title">eWallet User Guide</span>
+                <span class="compact-desc">Step-by-step guide for creating and using your IRCTC eWallet.</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a href="#" class="nav-link-primary">ALERTS</a>
+
+        <!-- Other Services Mega Menu -->
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-link-primary" aria-haspopup="true" aria-expanded="false">
+            OTHER SERVICES <span class="material-symbols-outlined dropdown-icon">arrow_drop_down</span>
+          </a>
+          <div class="mega-menu mega-menu-small">
+            <div class="mega-menu-grid">
+              <div class="mega-column">
+                <h4 class="mega-title">Travel</h4>
+                <a href="#" class="mega-link">Flights</a>
+                <a href="#" class="mega-link">Hotels</a>
+                <a href="#" class="mega-link">Buses</a>
+                <a href="#" class="mega-link">Holidays</a>
+              </div>
+              <div class="mega-column">
+                <h4 class="mega-title">Passenger Services</h4>
+                <a href="#" class="mega-link">e-Wheelchair</a>
+                <a href="#" class="mega-link">Promotions</a>
+              </div>
+              <div class="mega-column">
+                <h4 class="mega-title">Payments</h4>
+                <a href="#" class="mega-link">IRCTC-iPAY</a>
+                <a href="#" class="mega-link">E-Wallet</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="nav-link-primary">CONTACT US</a>
+      </nav>
+      <div class="nav-actions-primary">
+        <button class="icon-btn"><span class="material-symbols-outlined">search</span></button>
+        <button class="icon-btn"><span class="material-symbols-outlined">account_circle</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Announcement Banners -->
+  <section class="banner-section">
+    <div class="container relative-container">
+      <div class="banner-carousel" id="bannerCarousel">
+
+        <!-- Banner 1: Consumer Helpline -->
+        <div class="announcement-banner banner-helpline">
+          <div class="banner-icon-container">
+            <span class="material-symbols-outlined banner-icon">support_agent</span>
+          </div>
+          <div class="banner-text-content">
+            <h3 class="banner-heading">National Consumer Helpline 1915</h3>
+            <p class="banner-subtext">Connect in 17 languages for consumer support</p>
+          </div>
+          <div class="banner-actions">
+            <button class="btn-filled ripple-btn btn-accent">Learn More</button>
+            <button class="icon-btn dismiss-btn" aria-label="Dismiss"><span
+                class="material-symbols-outlined">close</span></button>
+          </div>
+        </div>
+
+        <!-- Banner 2: IRCTC iPay -->
+        <div class="announcement-banner banner-ipay">
+          <div class="banner-icon-container">
+            <span class="material-symbols-outlined banner-icon">train</span>
+          </div>
+          <div class="banner-text-content">
+            <h3 class="banner-heading">Amount Deducted but Ticket Not Booked?</h3>
+            <p class="banner-subtext">No worries. Reuse the deducted amount for your next booking with IRCTC iPay.</p>
+          </div>
+          <div class="banner-actions">
+            <button class="btn-outlined ripple-btn btn-white">Know More</button>
+            <button class="icon-btn dismiss-btn" aria-label="Dismiss"><span
+                class="material-symbols-outlined">close</span></button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-control prev-control" id="bannerPrev" aria-label="Previous"><span
+          class="material-symbols-outlined">chevron_left</span></button>
+      <button class="carousel-control next-control" id="bannerNext" aria-label="Next"><span
+          class="material-symbols-outlined">chevron_right</span></button>
+    </div>
+  </section>
+
+  <main>
+    <!-- Hero Booking Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="booking-card surface-card">
+          <h2 class="booking-card-title">
+            <span class="material-symbols-outlined" style="color: var(--secondary);">confirmation_number</span>
+            Book Train Tickets
+          </h2>
+          <form class="booking-form">
+            <div class="booking-form-grid">
+              <div class="input-field">
+                <input type="text" id="from" placeholder=" " required>
+                <label for="from">From Station</label>
+                <span class="material-symbols-outlined input-icon">train</span>
+              </div>
+              <div class="input-field">
+                <input type="text" id="to" placeholder=" " required>
+                <label for="to">To Station</label>
+                <span class="material-symbols-outlined input-icon">place</span>
+              </div>
+              <div class="input-field">
+                <input type="date" id="date" placeholder=" " required>
+                <label for="date">Journey Date</label>
+                <span class="material-symbols-outlined input-icon">calendar_month</span>
+              </div>
+              <div class="input-field">
+                <select id="class" required>
+                  <option value="" disabled selected></option>
+                  <option value="ALL">All Classes</option>
+                  <option value="1A">AC First Class (1A)</option>
+                  <option value="2A">AC 2 Tier (2A)</option>
+                  <option value="3A">AC 3 Tier (3A)</option>
+                  <option value="SL">Sleeper (SL)</option>
+                </select>
+                <label for="class">Class</label>
+                <span class="material-symbols-outlined input-icon">airline_seat_recline_normal</span>
+              </div>
+              <div class="input-field full-width">
+                <select id="quota" required>
+                  <option value="GENERAL" selected>General</option>
+                  <option value="LADIES">Ladies</option>
+                  <option value="TATKAL">Tatkal</option>
+                  <option value="PREMIUM_TATKAL">Premium Tatkal</option>
+                </select>
+                <label for="quota">Quota</label>
+                <span class="material-symbols-outlined input-icon">group</span>
+              </div>
+            </div>
+
+            <div class="booking-options">
+              <label class="checkbox-label"><input type="checkbox"> Flexible date</label>
+              <label class="checkbox-label"><input type="checkbox"> Person with disability concession</label>
+              <label class="checkbox-label"><input type="checkbox"> Railway pass concession</label>
+            </div>
+
+            <button type="submit" class="btn-filled ripple-btn full-width"
+              style="width: 100%; padding: 16px; font-size: 1.125rem;">
+              Search Trains <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="hero-image-container">
+          <img src="https://images.unsplash.com/photo-1541427468627-a89a96e5ca1d?auto=format&fit=crop&w=1000&q=80"
+            alt="Indian Railways Train Journey" class="hero-image">
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions-section">
+      <div class="container">
+        <h3 class="section-title">Quick Actions</h3>
+        <div class="action-grid">
+          <a href="#" class="action-card surface-card ripple-btn">
+            <div class="action-icon"><span class="material-symbols-outlined">confirmation_number</span></div>
+            <div class="action-title">PNR Status</div>
+          </a>
+          <a href="#" class="action-card surface-card ripple-btn">
+            <div class="action-icon"><span class="material-symbols-outlined">directions_transit</span></div>
+            <div class="action-title">Live Train Status</div>
+          </a>
+          <a href="#" class="action-card surface-card ripple-btn">
+            <div class="action-icon"><span class="material-symbols-outlined">event_seat</span></div>
+            <div class="action-title">Seat Availability</div>
+          </a>
+          <a href="#" class="action-card surface-card ripple-btn">
+            <div class="action-icon"><span class="material-symbols-outlined">cancel</span></div>
+            <div class="action-title">Cancel Ticket</div>
+          </a>
+          <a href="#" class="action-card surface-card ripple-btn">
+            <div class="action-icon"><span class="material-symbols-outlined">currency_rupee</span></div>
+            <div class="action-title">Refund Status</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel Services -->
+    <section class="services-section">
+      <div class="container">
+        <h3 class="section-title">Travel Services</h3>
+        <div class="services-grid">
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">flight</span></div>
+            <div class="service-title">Flights</div>
+          </div>
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">hotel</span></div>
+            <div class="service-title">Hotels</div>
+          </div>
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">restaurant</span></div>
+            <div class="service-title">E-Catering</div>
+          </div>
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">directions_bus</span></div>
+            <div class="service-title">Bus</div>
+          </div>
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">luggage</span></div>
+            <div class="service-title">Holiday Packages</div>
+          </div>
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">visibility</span></div>
+            <div class="service-title">Rail Drishti</div>
+          </div>
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">train</span></div>
+            <div class="service-title">Tourist Train</div>
+          </div>
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">landscape</span></div>
+            <div class="service-title">Hill Railways</div>
+          </div>
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">group</span></div>
+            <div class="service-title">Charter Train</div>
+          </div>
+          <div class="service-card surface-card ripple-btn">
+            <div class="service-icon"><span class="material-symbols-outlined">photo_library</span></div>
+            <div class="service-title">Gallery</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Holiday Packages -->
+    <section class="packages-section">
+      <div class="container">
+        <h2 class="holidays-title">Holidays</h2>
+
+        <div class="packages-grid">
+
+          <div class="package-card surface-card">
+            <div class="package-img-container">
+              <img src="assets/maharajas_express.png"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1596422846543-75c6fc197f0a?auto=format&fit=crop&w=600&q=80';"
+                alt="Maharajas' Express" class="package-img" loading="lazy">
+              <div class="package-img-overlay"></div>
+            </div>
+            <div class="package-content">
+              <h3 class="package-title">Maharajas' Express</h3>
+              <p class="package-desc">Redefining royalty, luxury and comfort, Maharajas' Express takes travelers through
+                India's royal heritage with premium hospitality and world-class travel experience.</p>
+              <button class="btn-text holiday-cta">Read More <span
+                  class="material-symbols-outlined">arrow_forward</span></button>
+            </div>
+          </div>
+
+          <div class="package-card surface-card">
+            <div class="package-img-container">
+              <img src="assets/international_packages.png"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80';"
+                alt="International Packages" class="package-img" loading="lazy">
+              <div class="package-img-overlay"></div>
+            </div>
+            <div class="package-content">
+              <h3 class="package-title">International Packages</h3>
+              <p class="package-desc">Best deals in international holiday packages curated by IRCTC covering
+                destinations like Thailand, Dubai, Sri Lanka, Bhutan and Europe.</p>
+              <button class="btn-text holiday-cta">Read More <span
+                  class="material-symbols-outlined">arrow_forward</span></button>
+            </div>
+          </div>
+
+          <div class="package-card surface-card">
+            <div class="package-img-container">
+              <img src="assets/domestic_air_packages.png"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1514222134-b57cbb8cefa7?auto=format&fit=crop&w=600&q=80';"
+                alt="Domestic Air Packages" class="package-img" loading="lazy">
+              <div class="package-img-overlay"></div>
+            </div>
+            <div class="package-content">
+              <h3 class="package-title">Domestic Air Packages</h3>
+              <p class="package-desc">Discover India's most scenic destinations including hill stations, spiritual
+                cities and breathtaking landscapes across the Himalayas and Rajasthan.</p>
+              <button class="btn-text holiday-cta">Read More <span
+                  class="material-symbols-outlined">arrow_forward</span></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Train Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">Book Tickets</a></li>
+            <li><a href="#">PNR Status</a></li>
+            <li><a href="#">Train Schedule</a></li>
+            <li><a href="#">Cancel Ticket</a></li>
+            <li><a href="#">Refund Rules</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Travel Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">Flights</a></li>
+            <li><a href="#">Hotels</a></li>
+            <li><a href="#">Tour Packages</a></li>
+            <li><a href="#">E-Catering</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help & Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Customer Support</a></li>
+            <li><a href="#">Ask Disha Chatbot</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About IRCTC</a></li>
+            <li><a href="#">Policies</a></li>
+            <li><a href="#">Advertise with Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div style="font-size: 0.875rem; color: #888;">© 2026 Indian Railway Catering and Tourism Corporation Ltd.</div>
+        <div class="trust-logos">
+          <span class="material-symbols-outlined">credit_card</span>
+          <span class="material-symbols-outlined">account_balance</span>
+          <span class="material-symbols-outlined">security</span>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link"><span class="material-symbols-outlined"
+              style="font-size: 20px;">share</span></a>
+          <a href="#" class="social-link"><span class="material-symbols-outlined"
+              style="font-size: 20px;">mail</span></a>
+          <a href="#" class="social-link"><span class="material-symbols-outlined"
+              style="font-size: 20px;">chat</span></a>
+        </div>
+  </footer>
+
+
+  <!-- Two-Column Login Modal (IRCTC Style) -->
+  <div class="auth-overlay" id="authModal">
+    <div class="auth-container">
+      <button class="close-btn" id="closeAuthModal">×</button>
+
+      <div class="auth-grid">
+        <!-- Left Column: Login Form -->
+        <div class="auth-form-column">
+          <h2 class="auth-title">Login to Your Account</h2>
+
+          <form id="authForm" class="auth-form">
+            <div class="input-field">
+              <input type="text" id="username" name="username" placeholder=" " required>
+              <label for="username">User ID / Username</label>
+              <span class="material-symbols-outlined input-icon">person</span>
+            </div>
+
+            <div class="input-field">
+              <input type="password" id="password" name="password" placeholder=" " required>
+              <label for="password">Password</label>
+              <span class="material-symbols-outlined input-icon">lock</span>
+            </div>
+
+            <div class="auth-links">
+              <a href="#">Forgot Account Details?</a>
+              <a href="#">Receive OTP instead of Captcha</a>
+            </div>
+
+            <div class="auth-actions">
+              <div class="submit-wrapper">
+                <button type="submit" class="btn-login-orange">Login</button>
+                <div class="floating-avatar-container">
+                  <img src="assets/virtual_assistant.png" alt="Avatar" class="btn-avatar">
+                </div>
+              </div>
+
+              <div class="auth-secondary-actions">
+                <p>Don't have an account? <a href="#" class="register-link">Register</a></p>
+                <button type="button" class="btn-secondary-agent">AGENT LOGIN</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Promo Banner -->
+        <div class="auth-promo-column">
+          <div class="promo-image-container">
+            <img src="https://images.unsplash.com/photo-1598305312157-19f4007353fc?auto=format&fit=crop&w=800&q=80"
+              alt="Explore Kashmir" class="promo-image">
+            <div class="promo-overlay">
+              <h3 class="promo-title">Explore Kashmir</h3>
+              <p class="promo-desc">Destination covered: Srinagar, Gulmarg, Pahalgam</p>
+              <button class="btn-promo-cta">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Support Widget -->
+  <div class="chat-widget-container" id="chatWidget">
+    <div class="chat-tooltip">Need help booking tickets?</div>
+
+    <!-- Chat Window -->
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <span class="material-symbols-outlined header-avatar">support_agent</span>
+          <span class="header-title">Railway Assistant</span>
+        </div>
+        <button class="icon-btn close-chat-btn" id="closeChatBtn"><span
+            class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <div class="chat-body">
+        <div class="chat-message bot-message">
+          Hi! How can I help you today?
+        </div>
+
+        <div class="quick-actions-chips">
+          <button class="chip">Book Ticket</button>
+          <button class="chip">Check PNR</button>
+          <button class="chip">Train Schedule</button>
+          <button class="chip">Cancel Ticket</button>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input type="text" placeholder="Type your question..." class="chat-input" />
+        <button class="send-btn"><span class="material-symbols-outlined">send</span></button>
+      </div>
+    </div>
+
+    <!-- Chat Toggle Button -->
+    <button class="chat-toggle-btn ripple-btn" aria-label="Open Chat" id="chatToggleBtn">
+      <img src="assets/virtual_assistant.png" alt="Virtual Assistant" class="chat-avatar-img">
+      <span class="material-symbols-outlined close-icon">keyboard_arrow_down</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
